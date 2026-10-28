@@ -4,32 +4,100 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gas Price Simulator - Polkadot</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Gas Price Simulator - Polkadot</h1>
-    <form id="gas-form">
-        <label for="transaction-value">Transaction Value:</label>
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <input type="number" id="transaction-value" required>
-            <select id="currency-selector">
-                <option value="DOT" selected>DOT</option>
-                <option value="USD">USD</option>
-                <option value="EUR">EUR</option>
-                <option value="BRL">BRL</option>
-            </select>
+    <h1 class="visually-hidden">Gas Price Simulator - Polkadot</h1>
+
+    <main class="stage-wrap">
+        <div class="stage" id="stage">
+
+            <!-- Paper: the transaction history is typed onto it -->
+            <section class="paper-wrap" aria-label="Transaction history">
+                <div class="paper">
+                    <div class="paper-feed" id="transaction-history" aria-live="polite">
+                        <p class="line line--title">Transaction History:</p>
+                    </div>
+                </div>
+
+                <!-- Carriage rod with the sliding carriage -->
+                <div class="rod" aria-hidden="true">
+                    <span class="rod__cap rod__cap--left"></span>
+                    <span class="rod__bar"></span>
+                    <span class="rod__cap rod__cap--right"></span>
+                    <div class="carriage" id="carriage">
+                        <span class="carriage__post"></span>                        <span class="carriage__body"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Machine body -->
+            <form class="machine" id="gas-form" autocomplete="off">
+                <img class="machine__body" src="assets/machine-body.svg" alt="" width="766.661" height="466.471">
+
+                <div class="value-group">
+                    <label class="label-lg" for="transaction-value">Transaction Value:</label>
+                    <div class="display" id="display">
+                        <input type="text" id="transaction-value" inputmode="decimal" placeholder="0" maxlength="12">
+                    </div>
+                    <p class="display-error" id="result" role="alert"></p>
+
+                    <fieldset class="switch switch--vertical" id="currency-selector">
+                        <legend class="visually-hidden">Currency</legend>
+                        <span class="switch__track"><span class="switch__thumb"></span></span>
+                        <span class="switch__options">
+                            <label><input type="radio" name="currency" value="DOT" checked>DOT</label>
+                            <label><input type="radio" name="currency" value="USD">USD</label>
+                            <label><input type="radio" name="currency" value="EUR">EUR</label>
+                            <label><input type="radio" name="currency" value="BRL">BRL</label>
+                        </span>
+                    </fieldset>
+                </div>
+
+                <fieldset class="switch switch--horizontal" id="complexity">
+                    <legend class="label-md">Transaction Complexity</legend>
+                    <span class="switch__options">
+                        <label><input type="radio" name="complexity" value="low" checked>Low</label>
+                        <label><input type="radio" name="complexity" value="medium">Mid</label>
+                        <label><input type="radio" name="complexity" value="high">High</label>
+                    </span>
+                    <span class="switch__track"><span class="switch__thumb"></span></span>
+                </fieldset>
+
+                <p class="rate-status" id="rate-status" aria-live="polite">
+                    <span class="rate-status__dot" aria-hidden="true"></span>
+                    <span id="rate-status-text">Loading DOT price…</span>
+                </p>
+
+                <div class="keypad" id="keypad">
+                    <div class="keypad__row">
+                        <button type="button" class="key" data-key="6">6</button>
+                        <button type="button" class="key" data-key="7">7</button>
+                        <button type="button" class="key" data-key="8">8</button>
+                        <button type="button" class="key" data-key="9">9</button>
+                        <button type="button" class="key" data-key="0">0</button>
+                        <button type="button" class="key key--backspace" data-key="Backspace" aria-label="Delete">
+                            <span class="key__icon"><span class="key__glyph"><img src="assets/icon-backspace.svg" alt="" width="48.7328" height="53.8626"></span></span>
+                        </button>
+                    </div>
+                    <div class="keypad__row">
+                        <button type="button" class="key" data-key="1">1</button>
+                        <button type="button" class="key" data-key="2">2</button>
+                        <button type="button" class="key" data-key="3">3</button>
+                        <button type="button" class="key" data-key="4">4</button>
+                        <button type="button" class="key" data-key="5">5</button>
+                        <button type="button" class="key key--comma" data-key="," aria-label="Decimal comma">,</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="calculate" id="calculate">Calculate Gas Price</button>
+            </form>
         </div>
-        <label for="complexity">Transaction Complexity:</label>
-        <select id="complexity" required>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-        </select>
-        <button type="button" id="calculate">Calculate Gas Price</button>
-    </form>
-    <div id="result"></div>
-    <div id="transaction-counter"></div>
-    <div id="transaction-history"></div>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
