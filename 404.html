@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found - Polkadot Gas Price Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #333335;
+            --paper: #fef6f0;
+            --machine: #93b7bf;
+            --key: #f6fcfe;
+            --key-op: #dbe9ec;
+            --muted: #6f7c80;
+            --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 40px 16px;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-ui);
+        }
+
+        .page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        h1 {
+            margin: 8px 0 0;
+            font-size: clamp(28px, 6vw, 40px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .lede {
+            margin: 14px 0 0;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #4b4b4e;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 16px 26px;
+            border: 1px solid #000;
+            border-radius: 76px;
+            background: var(--key);
+            color: #000;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 20px;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 6px 6px 0 #000;
+            transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+        }
+
+        .btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 7px 7px 0 #000;
+        }
+
+        .btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0 0 0 #000;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid #000;
+            outline-offset: 6px;
+        }
+
+        /* ---------- Calculator ---------- */
+
+        .calc {
+            margin: 0;
+        }
+
+        .calc__body {
+            width: 320px;
+            padding: 20px;
+            background: var(--machine);
+            border: 1px solid #000;
+            border-radius: 32px;
+            box-shadow: 8px 8px 0 var(--ink);
+        }
+
+        .calc__display {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            height: 104px;
+            margin-bottom: 18px;
+            padding: 0 22px;
+            border-radius: 20px;
+            background: var(--ink);
+            color: var(--paper);
+            font-size: 56px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            overflow: hidden;
+        }
+
+        .calc__keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .key {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--key);
+            color: var(--ink);
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1;
+            box-shadow: 0 5px 0 var(--ink);
+            transform: translateY(0);
+            transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+        }
+
+        .key--op {
+            background: var(--key-op);
+        }
+
+        .key--zero {
+            grid-column: span 2;
+        }
+
+        .key--eq {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .key.is-pressed {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 var(--ink);
+        }
+
+        @media (min-width: 860px) {
+            .page {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                align-items: center;
+                gap: 96px;
+                max-width: 920px;
+                text-align: left;
+            }
+
+            .btn {
+                margin-top: 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .key,
+            .btn {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section>
+            <p class="eyebrow">Error 404</p>
+            <h1>This page ran out of gas.</h1>
+            <p class="lede">The page you're looking for doesn't exist or has moved. Head back and keep calculating.</p>
+            <a class="btn" href="/Codigo-Brazuca-Polkadot-/">Back to the calculator</a>
+        </section>
+
+        <figure class="calc" aria-hidden="true">
+            <div class="calc__body">
+                <div class="calc__display" id="display">0</div>
+                <div class="calc__keys">
+                    <span class="key key--op">C</span>
+                    <span class="key key--op">±</span>
+                    <span class="key key--op">%</span>
+                    <span class="key key--op">÷</span>
+
+                    <span class="key" data-key="7">7</span>
+                    <span class="key" data-key="8">8</span>
+                    <span class="key" data-key="9">9</span>
+                    <span class="key key--op">×</span>
+
+                    <span class="key" data-key="4">4</span>
+                    <span class="key" data-key="5">5</span>
+                    <span class="key" data-key="6">6</span>
+                    <span class="key key--op">−</span>
+
+                    <span class="key" data-key="1">1</span>
+                    <span class="key" data-key="2">2</span>
+                    <span class="key" data-key="3">3</span>
+                    <span class="key key--op">+</span>
+
+                    <span class="key key--zero" data-key="0">0</span>
+                    <span class="key">.</span>
+                    <span class="key key--eq">=</span>
+                </div>
+            </div>
+        </figure>
+    </main>
+
+    <script>
+        (function () {
+            var display = document.getElementById('display');
+            var sequence = ['4', '0', '4'];
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var started = false;
+
+            function press(digit) {
+                var key = document.querySelector('[data-key="' + digit + '"]');
+                if (key) {
+                    key.classList.add('is-pressed');
+                    setTimeout(function () { key.classList.remove('is-pressed'); }, 140);
+                }
+                if (!started) {
+                    display.textContent = digit;
+                    started = true;
+                } else {
+                    display.textContent += digit;
+                }
+            }
+
+            if (reduceMotion) {
+                display.textContent = '404';
+                return;
+            }
+
+            sequence.forEach(function (digit, i) {
+                setTimeout(function () { press(digit); }, 700 + i * 650);
+            });
+        })();
+    </script>
+</body>
+</html>
